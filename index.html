@@ -1,0 +1,1067 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>墨尘 - 个人简介</title>
+    <style>
+        /* 全局样式重置和基础设置 */
+        :root {
+            /* 颜色变量 - 增加丰富配色 */
+            --primary-color: #6366f1;
+            --primary-light: #818cf8;
+            --primary-dark: #4f46e5;
+            --secondary-color: #f43f5e;
+            --secondary-light: #fb7185;
+            --secondary-dark: #e11d48;
+            --accent-color: #10b981;
+            --accent-light: #34d399;
+            --accent-dark: #059669;
+            --tertiary-color: #f59e0b;
+            --tertiary-light: #fbbf24;
+            --tertiary-dark: #d97706;
+            --text-primary: #111827;
+            --text-secondary: #4b5563;
+            --text-tertiary: #9ca3af;
+            --background-color: #f9fafb;
+            --card-background: #ffffff;
+            --border-color: #e5e7eb;
+            --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+            /* 背景渐变颜色 */
+            --gradient-start: #f0ecff;
+            --gradient-end: #ffffff;
+            --mouse-x: 50%;
+            --mouse-y: 50%;
+            --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+            --radius-sm: 0.25rem;
+            --radius-md: 0.375rem;
+            --radius-lg: 0.5rem;
+            --radius-xl: 0.75rem;
+            --spacing-xs: 0.25rem;
+            --spacing-sm: 0.5rem;
+            --spacing-md: 1rem;
+            --spacing-lg: 1.5rem;
+            --spacing-xl: 2rem;
+            --spacing-2xl: 3rem;
+            --transition-fast: 0.15s ease;
+            --transition-normal: 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            font-size: 16px;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            color: var(--text-primary);
+            background: linear-gradient(135deg, var(--gradient-start) 0%, var(--gradient-end) 100%);
+            background-attachment: fixed;
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            min-height: 100vh;
+            position: relative;
+            overflow-x: hidden;
+        }
+        
+        /* 背景渐变随鼠标移动轻微变化 */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at var(--mouse-x) var(--mouse-y), rgba(99, 102, 241, 0.1) 0%, transparent 50%);
+            transition: background-position 0.2s ease-out;
+            pointer-events: none;
+            z-index: -1;
+        }
+        
+        /* 点击涟漪动画 */
+        .click-ripple {
+            position: fixed;
+            width: 0;
+            height: 0;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.3);
+            transform: scale(0);
+            animation: ripple-effect 1s ease-out;
+            pointer-events: none;
+            z-index: 9999;
+        }
+        
+        @keyframes ripple-effect {
+            to {
+                transform: scale(10);
+                opacity: 0;
+            }
+        }
+
+        /* 排版 */
+        h1, h2, h3, h4, h5, h6 {
+            font-weight: 700;
+            line-height: 1.25;
+            margin-bottom: var(--spacing-md);
+            color: var(--text-primary);
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            letter-spacing: -0.025em;
+        }
+
+        h2 {
+            font-size: 2rem;
+            letter-spacing: -0.025em;
+        }
+
+        h3 {
+            font-size: 1.5rem;
+            letter-spacing: -0.025em;
+        }
+
+        p {
+            margin-bottom: var(--spacing-md);
+            color: var(--text-secondary);
+        }
+
+        strong {
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        /* 布局容器 */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: var(--spacing-lg);
+        }
+
+        /* 头部样式 */
+        .header {
+            text-align: center;
+            padding: var(--spacing-2xl) 0;
+            margin-bottom: var(--spacing-2xl);
+            background: linear-gradient(135deg, var(--background-color) 0%, #ffffff 100%);
+            border-radius: var(--radius-xl);
+            position: relative;
+            overflow: hidden;
+            box-shadow: var(--shadow-md);
+        }
+
+        .header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(99, 102, 241, 0.05) 0%, transparent 70%);
+            z-index: 0;
+        }
+
+        .header::after {
+            content: '';
+            position: absolute;
+            bottom: -20%;
+            right: -20%;
+            width: 40%;
+            height: 40%;
+            background: radial-gradient(circle, rgba(244, 63, 94, 0.08) 0%, transparent 70%);
+            z-index: 0;
+            border-radius: 50%;
+        }
+
+        .header-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .avatar {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            margin: 0 auto var(--spacing-lg) auto;
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--primary-dark) 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            box-shadow: var(--shadow-md);
+            transition: transform var(--transition-normal), box-shadow var(--transition-normal);
+        }
+
+        .avatar:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .header h1 {
+            margin-bottom: var(--spacing-sm);
+        }
+
+        .header h2 {
+            font-size: 1.25rem;
+            font-weight: 500;
+            color: var(--primary-color);
+            margin-bottom: var(--spacing-md);
+        }
+
+        .header p {
+            font-size: 1.125rem;
+            color: var(--text-secondary);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* 导航菜单 */
+        .nav {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: var(--spacing-md);
+            margin-top: var(--spacing-xl);
+        }
+
+        .nav-link {
+            display: inline-block;
+            padding: var(--spacing-sm) var(--spacing-md);
+            color: var(--text-secondary);
+            text-decoration: none;
+            border-radius: var(--radius-md);
+            font-weight: 500;
+            transition: all var(--transition-fast);
+            background-color: rgba(255, 255, 255, 0.9);
+            border: 1px solid var(--border-color);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .nav-link:hover {
+            color: var(--primary-color);
+            background-color: white;
+            transform: translateY(-1px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(90deg, var(--primary-color), var(--secondary-color));
+            transition: width var(--transition-normal);
+        }
+
+        .nav-link:hover::after {
+            width: 100%;
+        }
+
+        /* 内容区域 */
+        .content {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: var(--spacing-2xl);
+            margin-bottom: var(--spacing-2xl);
+        }
+
+        /* 卡片样式 */
+        .card {
+            background: var(--card-background);
+            border-radius: var(--radius-xl);
+            box-shadow: var(--shadow-sm);
+            padding: var(--spacing-xl);
+            transition: transform var(--transition-normal), box-shadow var(--transition-normal);
+            opacity: 0;
+            transform: translateY(20px);
+            position: relative;
+            overflow: hidden;
+            cursor: pointer;
+        }
+        
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, transparent 0%, rgba(99, 102, 241, 0.05) 100%);
+            pointer-events: none;
+        }
+        
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-lg);
+        }
+        
+        .card:active {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-md);
+            animation: card-press 0.3s ease-out;
+        }
+        
+        @keyframes card-press {
+            0% { transform: scale(1); }
+            50% { transform: scale(0.98); }
+            100% { transform: scale(1); }
+        }
+
+        .card.animate {
+            animation: fadeInUp 0.6s ease forwards;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .card-header {
+            margin-bottom: var(--spacing-lg);
+            position: relative;
+            padding-bottom: var(--spacing-md);
+        }
+
+        .card-header::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 60px;
+            height: 3px;
+            background: linear-gradient(90deg, var(--primary-color) 0%, var(--primary-dark) 100%);
+            border-radius: 3px;
+        }
+
+        .card-title {
+            font-size: 1.75rem;
+            margin-bottom: 0;
+        }
+
+        /* 关于我内容 */
+        .about-content {
+            display: flex;
+            flex-direction: column;
+            gap: var(--spacing-md);
+        }
+
+        .about-content p {
+            font-size: 1.05rem;
+            line-height: 1.7;
+        }
+
+        /* 技能部分 */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: var(--spacing-xl);
+            margin-top: var(--spacing-lg);
+        }
+
+        .skill-category:nth-child(1) {
+            background: rgba(99, 102, 241, 0.03);
+            border: 1px solid rgba(99, 102, 241, 0.1);
+        }
+
+        .skill-category:nth-child(2) {
+            background: rgba(244, 63, 94, 0.03);
+            border: 1px solid rgba(244, 63, 94, 0.1);
+        }
+
+        .skill-category:nth-child(3) {
+            background: rgba(16, 185, 129, 0.03);
+            border: 1px solid rgba(16, 185, 129, 0.1);
+        }
+
+        .skill-category {
+            border-radius: var(--radius-lg);
+            padding: var(--spacing-lg);
+            transition: transform var(--transition-normal), box-shadow var(--transition-normal);
+        }
+
+        .skill-category:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .skill-category h3 {
+            font-size: 1.25rem;
+            margin-bottom: var(--spacing-md);
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-sm);
+        }
+
+        .skill-category:nth-child(1) h3 {
+            color: var(--primary-color);
+        }
+
+        .skill-category:nth-child(2) h3 {
+            color: var(--secondary-color);
+        }
+
+        .skill-category:nth-child(3) h3 {
+            color: var(--accent-color);
+        }
+
+        .skill-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: var(--spacing-sm);
+        }
+
+        .skill-tag {
+            display: inline-block;
+            padding: var(--spacing-xs) var(--spacing-md);
+            background: white;
+            color: var(--text-secondary);
+            border-radius: var(--radius-md);
+            font-size: 0.875rem;
+            font-weight: 500;
+            border: 1px solid var(--border-color);
+            transition: all var(--transition-fast);
+        }
+
+        .skill-tag:hover:nth-child(3n+1) {
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--primary-dark) 100%);
+            color: white;
+            border-color: transparent;
+            transform: translateY(-1px);
+        }
+
+        .skill-tag:hover:nth-child(3n+2) {
+            background: linear-gradient(135deg, var(--secondary-color) 0%, var(--secondary-dark) 100%);
+            color: white;
+            border-color: transparent;
+            transform: translateY(-1px);
+        }
+
+        .skill-tag:hover:nth-child(3n) {
+            background: linear-gradient(135deg, var(--accent-color) 0%, var(--accent-dark) 100%);
+            color: white;
+            border-color: transparent;
+            transform: translateY(-1px);
+        }
+
+        /* 项目经验 */
+        .projects-container {
+            display: flex;
+            flex-direction: column;
+            gap: var(--spacing-xl);
+            margin-top: var(--spacing-lg);
+        }
+
+        .project:nth-child(1) {
+            border-left: 3px solid var(--primary-color);
+            background: linear-gradient(to right, rgba(99, 102, 241, 0.02), white);
+        }
+
+        .project:nth-child(2) {
+            border-left: 3px solid var(--secondary-color);
+            background: linear-gradient(to right, rgba(244, 63, 94, 0.02), white);
+        }
+
+        .project:nth-child(3) {
+            border-left: 3px solid var(--accent-color);
+            background: linear-gradient(to right, rgba(16, 185, 129, 0.02), white);
+        }
+
+        .project {
+            border-radius: var(--radius-lg);
+            padding: var(--spacing-lg);
+            box-shadow: var(--shadow-sm);
+            transition: all var(--transition-normal);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .project:hover {
+            transform: translateX(5px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .project-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            flex-wrap: wrap;
+            gap: var(--spacing-md);
+            margin-bottom: var(--spacing-md);
+        }
+
+        .project-title {
+            font-size: 1.35rem;
+            margin-bottom: 0;
+        }
+
+        .tech-stack {
+            display: flex;
+            flex-wrap: wrap;
+            gap: var(--spacing-xs);
+            margin: var(--spacing-sm) 0;
+        }
+
+        .tech-badge:nth-child(3n+1) {
+            background: rgba(99, 102, 241, 0.1);
+            color: var(--primary-dark);
+            border: 1px solid rgba(99, 102, 241, 0.2);
+        }
+
+        .tech-badge:nth-child(3n+2) {
+            background: rgba(244, 63, 94, 0.1);
+            color: var(--secondary-dark);
+            border: 1px solid rgba(244, 63, 94, 0.2);
+        }
+
+        .tech-badge:nth-child(3n) {
+            background: rgba(16, 185, 129, 0.1);
+            color: var(--accent-dark);
+            border: 1px solid rgba(16, 185, 129, 0.2);
+        }
+
+        .tech-badge {
+            padding: 0.2rem 0.6rem;
+            border-radius: var(--radius-sm);
+            font-size: 0.75rem;
+            font-weight: 500;
+            transition: all var(--transition-fast);
+        }
+
+        .tech-badge:hover {
+            transform: translateY(-1px);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .project-details {
+            display: flex;
+            flex-direction: column;
+            gap: var(--spacing-xs);
+        }
+
+        .project-details p {
+            font-size: 0.95rem;
+            margin-bottom: 0;
+            display: flex;
+            align-items: flex-start;
+            gap: var(--spacing-sm);
+        }
+
+        .project-details strong {
+            color: var(--text-primary);
+            min-width: 80px;
+        }
+
+        /* 联系我部分 */
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: var(--spacing-lg);
+            margin-top: var(--spacing-lg);
+        }
+
+        .contact-item:nth-child(1) {
+            background: rgba(99, 102, 241, 0.03);
+            border: 1px solid rgba(99, 102, 241, 0.1);
+        }
+
+        .contact-item:nth-child(2) {
+            background: rgba(244, 63, 94, 0.03);
+            border: 1px solid rgba(244, 63, 94, 0.1);
+        }
+
+        .contact-item:nth-child(3) {
+            background: rgba(16, 185, 129, 0.03);
+            border: 1px solid rgba(16, 185, 129, 0.1);
+        }
+
+        .contact-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            padding: var(--spacing-lg);
+            border-radius: var(--radius-lg);
+            transition: all var(--transition-normal);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .contact-item::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, var(--primary-color), transparent);
+            transform: scaleX(0);
+            transition: transform var(--transition-normal);
+        }
+
+        .contact-item:hover::after {
+            transform: scaleX(1);
+        }
+
+        .contact-item:nth-child(1)::after {
+            background: linear-gradient(90deg, transparent, var(--primary-color), transparent);
+        }
+
+        .contact-item:nth-child(2)::after {
+            background: linear-gradient(90deg, transparent, var(--secondary-color), transparent);
+        }
+
+        .contact-item:nth-child(3)::after {
+            background: linear-gradient(90deg, transparent, var(--accent-color), transparent);
+        }
+
+        .contact-item:hover {
+            transform: translateY(-5px);
+            background: white;
+            box-shadow: var(--shadow-md);
+        }
+
+        .contact-icon:nth-child(1) {
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--primary-dark) 100%);
+        }
+
+        .contact-icon:nth-child(2) {
+            background: linear-gradient(135deg, var(--secondary-color) 0%, var(--secondary-dark) 100%);
+        }
+
+        .contact-icon:nth-child(3) {
+            background: linear-gradient(135deg, var(--accent-color) 0%, var(--accent-dark) 100%);
+        }
+
+        .contact-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.5rem;
+            margin-bottom: var(--spacing-md);
+            transition: transform var(--transition-normal), box-shadow var(--transition-normal);
+        }
+
+        .contact-item:hover .contact-icon {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: var(--shadow-md);
+        }
+
+        .contact-item h3 {
+            font-size: 1.125rem;
+            margin-bottom: var(--spacing-sm);
+        }
+
+        .contact-item p {
+            font-size: 0.95rem;
+            color: var(--text-secondary);
+            margin-bottom: 0;
+        }
+
+        /* 页脚 */
+        .footer {
+            text-align: center;
+            padding: var(--spacing-xl) 0;
+            border-top: 1px solid var(--border-color);
+            color: var(--text-tertiary);
+            background: linear-gradient(180deg, transparent, rgba(99, 102, 241, 0.03));
+            position: relative;
+            margin-top: var(--spacing-2xl);
+        }
+
+        .footer::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--primary-color), transparent);
+        }
+
+        .footer p {
+            font-size: 0.875rem;
+            margin-bottom: 0;
+        }
+
+        /* 动画效果 */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* 延迟动画 */
+        .card:nth-child(1) { animation-delay: 0.1s; }
+        .card:nth-child(2) { animation-delay: 0.2s; }
+        .card:nth-child(3) { animation-delay: 0.3s; }
+        .card:nth-child(4) { animation-delay: 0.4s; }
+
+        /* 响应式设计 */
+        @media (max-width: 768px) {
+            html {
+                font-size: 15px;
+            }
+
+            .container {
+                padding: var(--spacing-md);
+            }
+
+            .header {
+                padding: var(--spacing-xl) var(--spacing-md);
+                margin-bottom: var(--spacing-xl);
+            }
+
+            h1 {
+                font-size: 2rem;
+            }
+
+            h2 {
+                font-size: 1.5rem;
+            }
+
+            .card {
+                padding: var(--spacing-lg);
+            }
+
+            .nav {
+                gap: var(--spacing-sm);
+            }
+
+            .nav-link {
+                padding: var(--spacing-xs) var(--spacing-sm);
+                font-size: 0.875rem;
+            }
+
+            .project-header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .tech-stack {
+                margin-top: var(--spacing-md);
+            }
+        }
+
+        @media (max-width: 480px) {
+            html {
+                font-size: 14px;
+            }
+
+            .container {
+                padding: var(--spacing-sm);
+            }
+
+            .avatar {
+                width: 100px;
+                height: 100px;
+                font-size: 2.5rem;
+            }
+
+            .header {
+                padding: var(--spacing-lg) var(--spacing-sm);
+            }
+
+            .card {
+                padding: var(--spacing-md);
+            }
+
+            .card-title {
+                font-size: 1.5rem;
+            }
+
+            .skills-grid,
+            .contact-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* 辅助类 */
+        .text-primary {
+            color: var(--primary-color);
+        }
+
+        .mb-0 {
+            margin-bottom: 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- 头部区域 -->
+        <header class="header">
+            <div class="header-content">
+                <div class="avatar"><img src="avatar.jpg" alt="墨尘微信头像" style="width: 100%; height: 100%; border-radius: 50%; object-fit: cover;"></div>
+                <h1>墨尘</h1>
+                <h2>IT程序员 · 自动化解决方案专家</h2>
+                <p>用代码连接业务，用自动化提升效率</p>
+                
+                <nav class="nav">
+                    <a href="#about" class="nav-link">关于我</a>
+                    <a href="#skills" class="nav-link">核心技能</a>
+                    <a href="#projects" class="nav-link">项目经验</a>
+                    <a href="#contact" class="nav-link">联系我</a>
+                </nav>
+            </div>
+        </header>
+
+        <!-- 主内容区域 -->
+        <main class="content">
+            <!-- 关于我卡片 -->
+            <section id="about" class="card">
+                <div class="card-header">
+                    <h2 class="card-title">关于我</h2>
+                </div>
+                <div class="about-content">
+                    <p>你好，我是墨尘！</p>
+                    <p>一名热爱技术的IT程序员，专注于Java后端开发和业务自动化解决方案。我擅长将复杂的业务需求转化为高效、稳定的技术实现，同时对AI工作流编排（Coze）、流程自动化（N8N、RPA）有深入实践。</p>
+                    <p>我相信技术的价值在于解决实际问题，让工作更智能、更高效。</p>
+                </div>
+            </section>
+
+            <!-- 核心技能卡片 -->
+            <section id="skills" class="card">
+                <div class="card-header">
+                    <h2 class="card-title">核心技能</h2>
+                </div>
+                <div class="skills-grid">
+                    <div class="skill-category">
+                        <h3>
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" viewBox="0 0 16 16">
+                                <path d="M13.106 7.222c0-2.967-2.249-5.032-5.482-5.032-3.35 0-5.646 2.318-5.646 5.702 0 3.493 2.235 5.708 5.762 5.708.862 0 1.689-.123 2.304-.335v-.862c-.812.238-1.685.382-2.305.382-2.551 0-4.5-1.721-4.5-4.05 0-2.33 1.951-4.05 4.5-4.05 2.673 0 4.365 1.797 4.365 4.05 0 2.176-.193 4.02-1.07 5.182-.861 1.102-2.063 1.615-3.328 1.615-1.385 0-2.424-.58-3.328-1.683 0 0-.415.08-.535.125.118-.33.694-.925 1.928-1.588l.004-.003z"/>
+                            </svg>
+                            后端开发
+                        </h3>
+                        <div class="skill-tags">
+                            <span class="skill-tag">Java企业级应用开发</span>
+                            <span class="skill-tag">Spring Boot</span>
+                            <span class="skill-tag">Spring Cloud</span>
+                            <span class="skill-tag">RESTful API</span>
+                            <span class="skill-tag">MySQL</span>
+                            <span class="skill-tag">Oracle</span>
+                            <span class="skill-tag">Redis</span>
+                        </div>
+                    </div>
+
+                    <div class="skill-category">
+                        <h3>
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" viewBox="0 0 16 16">
+                                <path d="M10.271 1.555a1.616 1.616 0 0 1 2.103.523l2.335 2.335a1.616 1.616 0 0 1 .523 2.103l-1.56 1.56a.645.645 0 0 1-.184.666c.094.146.242.282.416.416a.645.645 0 0 1 .666-.184l1.56 1.56a1.616 1.616 0 0 1 2.103.523l2.335 2.335a1.616 1.616 0 0 1 .523 2.103 1.616 1.616 0 0 1-2.103.523l-2.335-2.335a1.616 1.616 0 0 1-.523-2.103l1.56-1.56a.645.645 0 0 1 .184-.666 1.01 1.01 0 0 0-.293-.293.645.645 0 0 1-.666-.184l-1.56-1.56a1.616 1.616 0 0 1-2.103-.523 1.616 1.616 0 0 1-.523-2.103l2.335-2.335a1.616 1.616 0 0 1 .523-2.103zM14.657 1.008a.64.64 0 0 1 .888 0l1.174 1.174a.64.64 0 0 1 0 .888l-1.174 1.174a.64.64 0 0 1-.888 0l-1.174-1.174a.64.64 0 0 1 0-.888l1.174-1.174z"/>
+                            </svg>
+                            自动化技术
+                        </h3>
+                        <div class="skill-tags">
+                            <span class="skill-tag">Coze AI工作流编排</span>
+                            <span class="skill-tag">N8N流程自动化</span>
+                            <span class="skill-tag">RPA机器人流程自动化</span>
+                            <span class="skill-tag">业务流程优化</span>
+                            <span class="skill-tag">数字化转型</span>
+                        </div>
+                    </div>
+
+                    <div class="skill-category">
+                        <h3>
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" viewBox="0 0 16 16">
+                                <path d="M7 14l5-5L7 4z"/>
+                            </svg>
+                            项目能力
+                        </h3>
+                        <div class="skill-tags">
+                            <span class="skill-tag">需求分析</span>
+                            <span class="skill-tag">系统设计</span>
+                            <span class="skill-tag">跨部门协作</span>
+                            <span class="skill-tag">敏捷开发</span>
+                            <span class="skill-tag">快速迭代</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 项目经验卡片 -->
+            <section id="projects" class="card">
+                <div class="card-header">
+                    <h2 class="card-title">项目经验</h2>
+                </div>
+                <div class="projects-container">
+                    <div class="project">
+                        <div class="project-header">
+                            <h3 class="project-title">医院智能自助服务系统</h3>
+                            <div class="tech-stack">
+                                <span class="tech-badge">Java</span>
+                                <span class="tech-badge">Spring Boot</span>
+                                <span class="tech-badge">MySQL</span>
+                                <span class="tech-badge">Redis</span>
+                            </div>
+                        </div>
+                        <div class="project-details">
+                            <p><strong>描述：</strong>为医院开发智能自助机系统，提供挂号、缴费、报告查询等一站式服务</p>
+                            <p><strong>职责：</strong>负责后端核心业务模块开发，对接医院HIS系统和支付接口，优化系统响应速度，提升用户体验</p>
+                            <p><strong>成果：</strong>日均服务患者2000+人次，减少窗口排队时间60%</p>
+                        </div>
+                    </div>
+
+                    <div class="project">
+                        <div class="project-header">
+                            <h3 class="project-title">智能制造MES系统</h3>
+                            <div class="tech-stack">
+                                <span class="tech-badge">Java</span>
+                                <span class="tech-badge">Spring Cloud</span>
+                                <span class="tech-badge">MySQL</span>
+                                <span class="tech-badge">RabbitMQ</span>
+                            </div>
+                        </div>
+                        <div class="project-details">
+                            <p><strong>描述：</strong>为工厂打造生产执行管理系统，实现生产过程数字化、透明化</p>
+                            <p><strong>职责：</strong>设计并实现生产计划、工单管理等核心模块，开发数据采集接口，对接车间设备，构建实时数据看板，支持生产决策</p>
+                            <p><strong>成果：</strong>生产效率提升25%，数据准确率达99%</p>
+                        </div>
+                    </div>
+
+                    <div class="project">
+                        <div class="project-header">
+                            <h3 class="project-title">物业管理一体化平台</h3>
+                            <div class="tech-stack">
+                                <span class="tech-badge">Java</span>
+                                <span class="tech-badge">Spring Boot</span>
+                                <span class="tech-badge">N8N</span>
+                                <span class="tech-badge">RPA</span>
+                            </div>
+                        </div>
+                        <div class="project-details">
+                            <p><strong>描述：</strong>为物业公司开发综合管理平台，涵盖业主服务、设备管理、财务管理等</p>
+                            <p><strong>职责：</strong>负责系统架构设计和核心功能开发，集成N8N实现工单自动分配和提醒，使用RPA自动化处理重复性数据录入工作</p>
+                            <p><strong>成果：</strong>管理效率提升40%，人工成本降低30%</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 联系我卡片 -->
+            <section id="contact" class="card">
+                <div class="card-header">
+                    <h2 class="card-title">联系我</h2>
+                </div>
+                <div class="contact-grid">
+                    <div class="contact-item">
+                        <div class="contact-icon">👤</div>
+                        <h3>联系账号</h3>
+                        <p>mochen1143</p>
+                    </div>
+
+                    <div class="contact-item">
+                        <div class="contact-icon">🌍</div>
+                        <h3>地区</h3>
+                        <p>中国</p>
+                    </div>
+
+                    <div class="contact-item">
+                        <div class="contact-icon">💼</div>
+                        <h3>工作状态</h3>
+                        <p>全职开发者</p>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- 页脚 -->
+        <footer class="footer">
+            <p>© 2024 墨尘 | 个人简介页面</p>
+        </footer>
+    </div>
+
+    <script>
+        // 页面滚动动画效果
+        document.addEventListener('DOMContentLoaded', function() {
+            // 为所有卡片添加动画类
+            const cards = document.querySelectorAll('.card');
+            cards.forEach(card => {
+                card.classList.add('animate');
+            });
+
+            // 监听滚动事件，为元素添加动画
+            const animateOnScroll = function() {
+                cards.forEach(card => {
+                    const cardPosition = card.getBoundingClientRect().top;
+                    const screenPosition = window.innerHeight / 1.2;
+                    
+                    if (cardPosition < screenPosition) {
+                        card.style.opacity = 1;
+                        card.style.transform = 'translateY(0)';
+                    }
+                });
+            };
+
+            // 初始检查
+            animateOnScroll();
+
+            // 滚动时检查
+            window.addEventListener('scroll', animateOnScroll);
+
+            // 平滑滚动到锚点
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const targetId = this.getAttribute('href');
+                    const targetElement = document.querySelector(targetId);
+                    
+                    if (targetElement) {
+                        window.scrollTo({
+                            top: targetElement.offsetTop - 20,
+                            behavior: 'smooth'
+                        });
+                    }
+                });
+            });
+        });
+        
+        // 鼠标移动时更新背景渐变位置
+        document.addEventListener('mousemove', function(e) {
+            const x = e.clientX / window.innerWidth;
+            const y = e.clientY / window.innerHeight;
+            document.documentElement.style.setProperty('--mouse-x', `${x * 100}%`);
+            document.documentElement.style.setProperty('--mouse-y', `${y * 100}%`);
+        });
+        
+        // 点击涟漪效果
+        document.addEventListener('click', function(e) {
+            if (e.target.tagName === 'A' || e.target.tagName === 'BUTTON') return; // 排除链接和按钮
+            
+            const ripple = document.createElement('div');
+            ripple.classList.add('click-ripple');
+            
+            // 设置涟漪的位置
+            const x = e.clientX;
+            const y = e.clientY;
+            
+            ripple.style.left = `${x}px`;
+            ripple.style.top = `${y}px`;
+            
+            document.body.appendChild(ripple);
+            
+            // 动画结束后移除元素
+            setTimeout(() => {
+                ripple.remove();
+            }, 1000);
+        });
+    </script>
+</body>
+</html>
